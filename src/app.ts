@@ -8,7 +8,7 @@ import { createClient } from "redis";
 import routes from "./routes";
 
 const app = restify.createServer({
-    maxParamLength: 800,
+    maxParamLength: 42,
 });
 const PORT: string | number = process.env.PORT || 3001;
 const cors = corsMiddleware({
@@ -16,7 +16,7 @@ const cors = corsMiddleware({
     origins:
         process.env.NODE_ENV === "production"
             ? [
-                "http://localhost:3000",
+                "*",
             ]
             : ["*"],
 });

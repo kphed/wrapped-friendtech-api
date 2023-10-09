@@ -27,7 +27,7 @@ export default (app: any, client: any) => {
                 });
                 const newDataJSON = {
                     title: "Wrapped Friendtech",
-                    image: data.profile_image_url,
+                    image: data && data.profile_image_url ? data.profile_image_url.replace(/normal/g, "400x400") : newData.twitterPfpUrl,
                     external_url: `https://friend.tech/${newData.twitterUsername}`,
                     description: "Wrapped Friendtech key/share.",
                     name: `Wrapped Friendtech: ${newData.twitterUsername}`,
