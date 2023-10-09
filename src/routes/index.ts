@@ -16,13 +16,18 @@ export default (app: any, client: any) => {
         try {
             let data = await client.hGet("friends", address);
 
-            if (data) return res.json(data);
+            if (data) return res.json(JSON.parse(data));
 
             try {
                 const { data: newData } = await axios.get(`${API_URL}/${address}`);
-                const newDataJSON = JSON.stringify({
+                const { data: { data } } = await axios.get(`https://api.twitter.com/2/users/${newData.twitterUserId}?user.fields=profile_image_url`, {
+                    headers: {
+                        Authorization: 'Bearer AAAAAAAAAAAAAAAAAAAAAAJQqAEAAAAAzDxX9k9PU9qmYz54TfPQAk897pI%3DGDS4s6QS3GptfMINTOT60aeIVCO5Wmem9BGkbVlS9EvRttiXyj'
+                    }
+                });
+                const newDataJSON = {
                     title: "Wrapped Friendtech",
-                    image: newData.twitterPfpUrl,
+                    image: data.profile_image_url,
                     external_url: `https://friend.tech/${newData.twitterUsername}`,
                     description: "Wrapped Friendtech key/share.",
                     name: `Wrapped Friendtech: ${newData.twitterUsername}`,
@@ -48,9 +53,9 @@ export default (app: any, client: any) => {
                             value: newData.twitterUserId
                         }
                     ]
-                });
+                };
 
-                await client.hSet("friends", address, newDataJSON);
+                await client.hSet("friends", address, JSON.stringify(newDataJSON));
 
                 return res.json(newDataJSON);
             } catch (err) {
