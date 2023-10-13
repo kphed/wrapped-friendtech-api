@@ -1,13 +1,14 @@
-import { createPublicClient, webSocket } from 'viem'
+import { createPublicClient, webSocket, getContract } from 'viem'
 import { base } from 'viem/chains'
 
-const RPC_URL = {
-    BASE: 'wss://base-mainnet.g.alchemy.com/v2/AUc0cKMZTd5kpyK56rmXy4AIQTww55vU'
-}
-const client = createPublicClient({
+export const createClient = (rpcUrl: string) => createPublicClient({
     chain: base,
     batch: { multicall: true },
-    transport: webSocket(RPC_URL.BASE)
+    transport: webSocket(rpcUrl)
 })
 
-export default client;
+export const createContract = (address: `0x${string}`, abi: any, publicClient: any) => getContract({
+    address,
+    abi,
+    publicClient,
+});
