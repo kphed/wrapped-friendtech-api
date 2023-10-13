@@ -59,6 +59,7 @@ export const getWrappedMetadata = async (client: any, address: any) => {
                     }
                 });
                 const newDataJSON = {
+                    raw: newData,
                     title: "Wrapped Friendtech",
                     image: data && data.profile_image_url ? data.profile_image_url.replace(/normal/g, "400x400") : newData.twitterPfpUrl,
                     external_url: `https://friend.tech/${newData.twitterUsername}`,
